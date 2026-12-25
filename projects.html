@@ -30,9 +30,9 @@ h1{position:absolute;top:17%;margin:0;letter-spacing:-.085em;font:900 19em/.95 A
 article{max-width:900px;margin:auto;padding:110px 5vw 50px;line-height:2;font-size:16px}article img{width:100%;border-radius:16px}article a{display:inline-block;margin-bottom:24px}
 @media(max-aspect-ratio:4/5){main{font-size:min(2vw,1.3svh)}h1{font-size:11em;top:24%}.folder{top:3%}.open .folder{transform:translateY(15em)}.open .slot{width:15em;height:16em;left:8.5em;transform:translate(var(--mx),var(--my)) rotate(calc(var(--i)*4deg))!important}.open .slot b{font-size:1.48em;padding:.35em 0}.open .slot span{height:76%}.open .folder:before{top:-32em}.hint{bottom:10%}footer{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-dialog{border:none;padding:0;background:#191919;color:white;width:100%;height:100dvh;max-width:none;max-height:none}dialog[open]{display:flex;flex-direction:column}dialog nav{padding:14px 3vw;gap:12px;flex-wrap:wrap}.pages{overflow:auto;flex:1;text-align:center;scroll-snap-type:y proximity}.pages img{width:min(100%,158vh);display:block;margin:0 auto 10px;scroll-snap-align:start;cursor:zoom-in;aspect-ratio:16/9}.zoom img{width:2048px;cursor:zoom-out}.tools{justify-content:center;padding:12px;font-size:22px}#count{font:14px monospace}#close{font-size:26px}
+dialog{border:none;padding:0;background:#191919;color:white;width:100%;height:100dvh;max-width:none;max-height:none}dialog[open]{display:flex;flex-direction:column}dialog nav{padding:14px 3vw;gap:12px;flex-wrap:wrap}.pages{overflow:auto;flex:1;text-align:center;min-height:0;overflow-anchor:none}.pages img{width:100%;max-width:3840px;height:auto;display:block;margin:0 auto 10px;scroll-snap-align:start;cursor:zoom-in;}.zoom img{width:3840px;cursor:zoom-out}.tools{justify-content:center;padding:12px;font-size:22px}#count{font:14px monospace}#close{font-size:26px}
 body:has(dialog[open]){overflow:hidden}dialog button:hover{color:skyblue}
-@media(max-width:760px){#chap{order:3}.zoom img{width:1300px}}
+#chap{display:flex;gap:6px;flex-wrap:wrap}#chap button{padding:8px 5px}#chap button.current{color:#a4d9ff;box-shadow:inset 0 -2px #92caff}@media(max-width:760px){#chap{order:3;width:100%;gap:0;justify-content:space-between;font-size:clamp(11px,3.3vw,14px)}#chap button{padding:7px 2px}dialog nav{padding:6px 3vw;gap:3px}}
 
 .slot:before{content:attr(data-num);position:absolute;top:.6em;left:.6em;font:bold italic 1.45em Arial;background:#ffffffdb;padding:.15em .36em;border-radius:.4em}
 .lid{backdrop-filter:blur(16px);background:linear-gradient(150deg,#aee7ffeb,#68c2fff5 50%,#489ffc)}
@@ -58,7 +58,7 @@ main h1{font-size:inherit;width:min(100%,104em);top:14%;background:none;letter-s
 <script>
 const dates=['2025.09 – 2026.03','2024.06 – 10','2023.12 – 2024.05','2023.08 – 11','多期作品']
 const books=[
-['星财富','FOSUN WEALTH',3,20,'#190d06','white','94% bottom / auto 95%',{'版本迭代':3,'投资答卷':5,'转仓流程':9}],
+['星财富','FOSUN WEALTH',3,20,'#190d06','white','94% bottom / auto 95%',{'版本迭代':3,'投资答卷':5,'转仓流程':9,'资讯改版':13,'视觉提升':18}],
 ['滴滴自动驾驶','VOYAGER',21,40,'#ffe1bf','#282221','98% bottom / auto 92%',{'司乘同显':22,'地接 APP':32,'后台设计':35}],
 ['有巢公寓','YOUTHA',41,74,'#192432','white','58% 10% / auto 137%',{'App 改版':41,'积分商城':56,'我的小屋':63}],
 ['唯品会 419','VIPSHOP',75,76,'#d6faf3','#202024','100% 72% / auto 118%',{}],
@@ -85,13 +85,30 @@ folder.append(el)})
 function show(i,res){
 let [title,en,start,end,,,,sections]=books[i];if(res){start=end=2;title='个人简历';sections={}}
 $('#name').textContent=title+'　'+dates[i];chap.replaceChildren();pages.classList.remove('zoom');zoom.textContent='＋';total=end-start+1
-for(let [label,num] of Object.entries(sections)){let btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>go(num-start);chap.append(btn)}
-pages.innerHTML=Array.from({length:total},(_,j)=>'<img loading="lazy" alt="'+title+' 第 '+(j+1)+' 页" src="'+src(start+j)+'">').join('')
+for(let [label,num] of Object.entries(sections)){let btn=document.createElement('button');btn.textContent=label;btn.dataset.index=num-start;btn.onclick=()=>go(num-start);chap.append(btn)}
+pages.innerHTML=Array.from({length:total},(_,j)=>{
+const n=start+j,[w,h]=dimensions[n],path='full-'+String(n).padStart(2,'0')+([5,14,16,26,32].includes(n)?'.png':'.jpg')
+return '<img onerror="this.onerror=null;this.src=this.src.replace(\'full-\',\'p-\').replace(\'.png\',\'.jpg\')" loading="'+(j?'lazy':'eager')+'" width="'+w+'" height="'+h+'" alt="'+title+' 第 '+(j+1)+' 页" src="'+path+'">'
+}).join('')
 reader.showModal();go(0)}
-function go(n){idx=Math.max(0,Math.min(total-1,n));pages.scrollTo(0,pages.children[idx].offsetTop-pages.firstChild.offsetTop);count.textContent=(idx+1)+' / '+total}
-pages.onscroll=()=>{if(!reader.open)return;idx=Math.min(total-1,Math.round(pages.scrollTop/(pages.firstChild.offsetHeight+10)));count.textContent=(idx+1)+' / '+total}
-function toggleZoom(){zoom.textContent=pages.classList.toggle('zoom')?'−':'＋';go(idx)}
-pages.onclick=e=>{if(e.target.tagName==='IMG'){idx=[...pages.children].indexOf(e.target);let x=e.offsetX/e.target.width;toggleZoom();pages.scrollLeft=x*pages.scrollWidth-pages.clientWidth/2}}
+const dimensions={"3":[3840,1960],"4":[3840,2160],"6":[3840,2544],"7":[3840,5808],"8":[3840,4460],"9":[3840,3178],"10":[3840,2268],"11":[3840,1912],"12":[3840,3122],"13":[3840,3752],"15":[3840,2468],"17":[3840,2800],"18":[3840,2188],"19":[3840,2188],"20":[3840,3914],"21":[3840,2160],"22":[3840,2160],"23":[3840,2160],"24":[3840,2160],"25":[3840,4500],"27":[3840,4598],"28":[3840,7612],"29":[3840,6362],"30":[3840,3480],"31":[3840,2582],"33":[3840,5616],"34":[3840,6372],"35":[3840,5930],"36":[3840,3454],"37":[3840,2096],"38":[3840,7406],"39":[3840,2810],"40":[3840,6284],"41":[3840,2160],"42":[3840,2160],"43":[3840,2160],"44":[3840,2160],"45":[3840,3526],"46":[3840,2160],"47":[3840,2160],"48":[3840,2160],"49":[3840,5654],"50":[3840,6348],"51":[3840,6464],"52":[3840,4614],"53":[3840,5574],"54":[3840,4066],"55":[3840,3888],"56":[3840,4508],"57":[3840,4056],"58":[3840,4648],"59":[3840,2160],"60":[3840,8622],"61":[3840,3892],"62":[3840,2160],"63":[3840,2160],"64":[3840,2160],"65":[3840,2160],"66":[3840,2160],"67":[3840,2160],"68":[3840,5552],"69":[3840,3836],"70":[3840,2160],"71":[3840,2862],"72":[3840,2862],"73":[3840,4868],"74":[3840,2244],"75":[3840,2161],"76":[3840,4292],"77":[3840,2160],"78":[3840,6478],"79":[3840,6034],"5":[3840,2610],"14":[3840,2388],"16":[3840,2188],"26":[3840,2160],"32":[3840,3566]}
+function updateIndex(n){idx=n;const tabs=Array.from(chap.children);tabs.forEach((el,k)=>el.classList.toggle('current',n>=+el.dataset.index&&(!tabs[k+1]||n<+tabs[k+1].dataset.index)));count.textContent=(idx+1)+' / '+total}
+function go(n){
+updateIndex(Math.max(0,Math.min(total-1,n)))
+pages.scrollTo(0,pages.children[idx].offsetTop-pages.firstChild.offsetTop)}
+function pageAt(y){
+const bounds=pages.getBoundingClientRect()
+let n=0
+while(n<total-1&&pages.children[n+1].getBoundingClientRect().top<=bounds.top+y+1)n++
+return n}
+pages.onscroll=()=>{if(reader.open)updateIndex(pageAt(pages.clientHeight*.32))}
+function toggleZoom(event){
+const r=pages.getBoundingClientRect(),x=event?event.clientX-r.left:r.width/2,y=event?event.clientY-r.top:r.height/2
+const img=event?event.target:pages.children[pageAt(y)],box=img.getBoundingClientRect()
+const fx=(x+r.left-box.left)/box.width,fy=Math.min(1,(y+r.top-box.top)/box.height)
+zoom.textContent=pages.classList.toggle('zoom')?'−':'＋'
+pages.scrollTo(img.offsetWidth*fx-x,img.offsetTop-pages.firstChild.offsetTop+img.offsetHeight*fy-y)}
+pages.onclick=e=>{if(e.target.tagName==='IMG')toggleZoom(e)}
 reader.onkeydown=e=>{if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)}
 reader.onclose=()=>{active?.classList.remove('pull');active?.blur();active=null}
 </script></html>
