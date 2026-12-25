@@ -1,0 +1,26 @@
+body{background:radial-gradient(ellipse at 75% 15%,#132749,transparent 48%),#060912;color:#f4f7ff}
+main{width:88%;max-width:1320px;margin:4vh auto;display:grid;grid-template-columns:58% 36%;column-gap:6%;align-items:start}
+.hello{color:#b0c7e7}h1{margin:0 0 16px;font:700 clamp(42px,6.2vw,100px)/1 Arial;letter-spacing:-.075em;color:white}h1 i{font:italic 1.1em Georgia;color:#99c6ff}
+aside{grid-column:2;grid-row:1/3;position:sticky;top:28px;text-align:center}
+.stack{position:relative;width:72%;max-width:340px;aspect-ratio:.79;margin:36px auto 30px;perspective:900px}
+.stack:before,.stack:after{position:absolute;content:"";inset:0;border-radius:9px;transform:rotate(-10deg);background:#6383a9;box-shadow:0 12px 38px #0006}
+.stack:after{transform:rotate(-4deg);background:#dce6ef}
+button{color:inherit;background:none;border:none;cursor:pointer;font:inherit}
+#photo{position:absolute;inset:0;z-index:1;background:#f7f7f4;border-radius:8px;transform:rotate(6deg);padding:4%;box-shadow:0 15px 50px #0006;transition:.4s;touch-action:pan-y}
+#photo:hover{transform:rotate(2deg) translateY(-6px)}
+#photo:before{content:"";position:absolute;left:30%;top:-4%;width:38%;height:9%;background:#6baeffbb;transform:rotate(-12deg)}
+#pic{display:block;position:relative;height:89%;overflow:hidden;background:center/cover}
+#pic.portrait:before{content:"";position:absolute;inset:-6%;transform:rotate(-8deg);background:url(profile.jpg?v=10) 92.4% 34% / 445% auto}
+#caption{display:block;color:#172338;font:italic 20px Georgia;margin-top:3%}
+.switch,#dots,.contact{display:flex;justify-content:center;align-items:center;gap:18px}
+.switch>button{border:1px solid #ffffff33;border-radius:50%;width:44px;height:44px;font-size:20px}
+#dots{gap:0}#dots button{padding:12px 6px}#dots button:after{content:"";display:block;width:6px;height:6px;border-radius:6px;background:#ffffff45;transition:.3s}#dots button.on:after{width:20px;background:#acd6ff}
+.contact{flex-direction:column;gap:10px;color:#bdcbe1;margin:24px 0;font-size:14px}
+h2{display:flex;align-items:center;justify-content:space-between;margin:34px 0 4px;font-size:21px;padding-bottom:14px;border-bottom:1px solid #67809c66}
+small{font:italic 17px Georgia}summary,.entry{display:flex;align-items:center;gap:12px;padding:18px 0;font-weight:bold}summary{cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:21px;color:#a4cbf6}details[open] summary:after{content:'−'}time{margin-left:auto;font:12px monospace;color:#acc3dd;white-space:nowrap}
+details,.entry{border-bottom:1px solid #ffffff16}p{line-height:1.9;color:#adbbcf;font-size:14px;margin:0 0 14px}b{color:#e0ebff}summary:hover,button:hover,a:hover{color:#94cdff}
+dialog{background:#080c19;border:1px solid #70809a;border-radius:18px;color:white}dialog::backdrop{background:#000b}dialog div{width:250px;height:250px;background:url(profile.jpg?v=10) 74% 73.5% / 760% auto}
+@media(max-width:820px){main{display:flex;flex-direction:column}.history,aside{width:100%}aside{position:static}.stack{max-width:245px}summary,.entry{flex-wrap:wrap;font-size:14px}time{order:3;width:100%}summary:after{margin-left:auto}.contact{flex-direction:row;flex-wrap:wrap}small{font-size:14px}}
+#pic{height:100%}.stack{aspect-ratio:.86}
+#qr .wechat-code{background:white;overflow:hidden;width:min(76vw,340px);height:auto;aspect-ratio:1;position:relative;border-radius:10px}
+.wechat-code img{position:absolute;width:100%;left:0;top:0}

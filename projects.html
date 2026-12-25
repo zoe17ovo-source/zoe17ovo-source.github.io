@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>朱钰婕 — UI & Visual Design</title>
+<style>
+body{margin:0;font:14px Arial,"PingFang SC",sans-serif;color:#172539;background:linear-gradient(170deg,#fff 40%,#eef7ff);min-height:100svh}
+*{box-sizing:border-box}button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none}
+header,footer,nav,.tools{display:flex;justify-content:space-between;align-items:center}
+header,footer{position:absolute;width:100%;padding:24px 4vw;z-index:20}
+header b{font-size:20px;letter-spacing:-1px}header a,article a{padding:12px 21px;border-radius:40px;background:white;box-shadow:0 3px 18px #47729919;border:1px solid #dae6ee}
+a:hover{color:#1682ed}footer{bottom:0;font:11px monospace;color:#627790}
+main{height:100svh;overflow:hidden;position:relative;display:grid;place-items:center;font-size:min(1vw,1.45svh)}
+h1{position:absolute;top:17%;margin:0;letter-spacing:-.085em;font:900 19em/.95 Arial;letter-spacing:-.085em;color:transparent;background:linear-gradient(#f9fdff,#cbe7ff 63%,white);background-clip:text;-webkit-text-stroke:1px #c9e4fa;filter:drop-shadow(0 .02em .02em #528fc52e);transition:.5s}
+.folder{width:32em;height:23em;position:relative;top:9%;perspective:85em;transition:.55s}
+.back,.lid{position:absolute;inset:0;border-radius:1.8em;background:linear-gradient(#3297ed,#9dddff);box-shadow:0 2em 3em -1em #246fb252}
+.back:before{content:'';position:absolute;top:-2em;left:0;width:42%;height:5em;background:#3297ed;border-radius:1.6em 1.6em 0 0;transform:skewX(25deg);transform-origin:bottom}
+.lid{font-size:inherit;top:15%;background:linear-gradient(155deg,#b8ebff,#74c8ff 53%,#459ffa);box-shadow:inset 0 .2em .3em #fffd,inset 0 -.25em .45em #2182d488,0 -1em 2em #093a7626;transform-origin:bottom;transform:rotateX(-9deg);transition:.55s;z-index:10;color:white}
+.lid b{font-size:4.4em;letter-spacing:-.075em;text-shadow:0 .04em .08em #3464a52b}
+.eyes{display:flex;justify-content:center;gap:.24em;margin-bottom:2.6em;position:relative}
+.eyes i{background:white;width:3.3em;height:4.3em;border-radius:100%;display:grid;place-items:center;box-shadow:0 .2em .4em #1476b94a}
+.eyes i:after{content:'';background:#182334;border-radius:100%;width:1.7em;height:2.5em;transform:translate(var(--x,0),var(--y,0))}
+.eyes:after{content:'';position:absolute;top:98%;width:2.4em;height:1.1em;border:solid #182334;border-width:0 .25em .25em;border-radius:0 0 2em 2em}
+.sticker{position:absolute;right:-1.3em;top:-1.3em;transform:rotate(13deg);color:#27334c;background:#ffed65;border:.25em solid white;padding:.65em 1em;border-radius:100%;font:bold italic 1.5em Georgia;box-shadow:0 .15em .3em #31456038}
+.slot{position:absolute;font-size:inherit;width:19em;height:19em;left:6.5em;top:0;background:white;border-radius:1.2em;box-shadow:0 .4em 1.3em #00255c30;padding:.45em;transform:translate(calc(var(--i)*2.5em),-1em) rotate(calc(var(--i)*5deg));transition:transform .55s cubic-bezier(.22,.78,.23,1);pointer-events:none}
+.slot span{display:block;height:82%;background-size:cover;border-radius:.85em}.slot b{display:block;font-size:1.2em;padding:.5em;text-align:left}.slot b:after{content:'↗';float:right}
+.open .folder{transform:translateY(7em)}
+.open h1{opacity:.35}
+.open .lid{transform:rotateX(-31deg)}
+.open .slot{pointer-events:auto;transform:translate(calc(var(--i)*16em),calc(-21em + var(--d)*2.5em)) rotate(calc(var(--i)*13deg))}
+.open .folder:before{content:'';position:absolute;inset:-21em -29em 0}
+.open .slot:is(:hover,:focus-visible,.pull){transform:translate(calc(var(--i)*16em),calc(-24em + var(--d)*2.5em)) scale(1.1);z-index:8}
+.hint{position:absolute;bottom:12%;font-size:14px;color:#537599}
+article{max-width:900px;margin:auto;padding:110px 5vw 50px;line-height:2;font-size:16px}article img{width:100%;border-radius:16px}article a{display:inline-block;margin-bottom:24px}
+@media(max-aspect-ratio:4/5){main{font-size:min(2vw,1.3svh)}h1{font-size:11em;top:24%}.folder{top:3%}.open .folder{transform:translateY(15em)}.open .slot{width:15em;height:16em;left:8.5em;transform:translate(var(--mx),var(--my)) rotate(calc(var(--i)*4deg))!important}.open .slot b{font-size:1.48em;padding:.35em 0}.open .slot span{height:76%}.open .folder:before{top:-32em}.hint{bottom:10%}footer{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+dialog{border:none;padding:0;background:#191919;color:white;width:100%;height:100dvh;max-width:none;max-height:none}dialog[open]{display:flex;flex-direction:column}dialog nav{padding:14px 3vw;gap:12px;flex-wrap:wrap}.pages{overflow:auto;flex:1;text-align:center;scroll-snap-type:y proximity}.pages img{width:min(100%,158vh);display:block;margin:0 auto 10px;scroll-snap-align:start;cursor:zoom-in;aspect-ratio:16/9}.zoom img{width:2048px;cursor:zoom-out}.tools{justify-content:center;padding:12px;font-size:22px}#count{font:14px monospace}#close{font-size:26px}
+body:has(dialog[open]){overflow:hidden}dialog button:hover{color:skyblue}
+@media(max-width:760px){#chap{order:3}.zoom img{width:1300px}}
+
+.slot:before{content:attr(data-num);position:absolute;top:.6em;left:.6em;font:bold italic 1.45em Arial;background:#ffffffdb;padding:.15em .36em;border-radius:.4em}
+.lid{backdrop-filter:blur(16px);background:linear-gradient(150deg,#aee7ffeb,#68c2fff5 50%,#489ffc)}
+.hint{bottom:7%}
+@media(max-aspect-ratio:4/5){.hint{bottom:11%}.open .folder{transform:translateY(13em)}}
+@media(max-height:520px){header,footer{padding:8px 3vw}.hint{bottom:3%}footer{display:none}}
+ .slot:after{content:attr(data-date);position:absolute;left:1em;bottom:4em;border-radius:5px;padding:.38em .6em;background:#112134df;color:white;font:bold .94em Arial}
+@media(max-aspect-ratio:4/5){.slot:after{font-size:1.1em;bottom:3.8em;left:.55em}}
+.slot[data-num='01']{z-index:5}.slot[data-num='02'],.slot[data-num='03']{z-index:3}main:not(.open) .slot[data-num='01']{transform:translateY(-2.4em)}.open .slot[data-num='01']{--d:-1!important}body{background:radial-gradient(ellipse at 50% 58%,#173654 0%,#081525 41%,#030509 80%);color:#f2f8ff}
+header a{background:#ffffff0d;border:1px solid #ffffff35;box-shadow:inset 0 1px #ffffff18;font-size:14px;letter-spacing:0}
+header a:hover,.hint:hover{color:#91d4ff}
+footer,.hint{color:#adc3d9}
+h1{background-image:linear-gradient(#a5d6ff66,#559eea1c 70%,transparent);-webkit-text-stroke:1px #acd8ff42;filter:drop-shadow(0 0 22px #428eff26)}
+.back,.back:before{background:#275079}.back{box-shadow:0 2em 5em #000b,0 0 6em #2e85ff4d}
+.lid{background:linear-gradient(140deg,#517597ee,#142e4afa 45%,#0a172dfc 78%,#244369);border:1px solid #d9f0ff80;box-shadow:inset 0 .12em .22em #e7f5ff88,inset 0 -.3em 1.2em #4a9ded4d,0 2em 4em #0008;backdrop-filter:blur(22px)}
+.lid b{background:linear-gradient(white,#afd4fa);background-clip:text;color:transparent;text-shadow:none}
+.eyes:after{border-color:#d0eaff}.sticker{color:#d9edff;background:linear-gradient(150deg,#386da4,#0e2443);border:.09em solid #badeff;box-shadow:0 .25em .7em #0006}
+.slot{background:#14253b;color:#eef7ff;border:1px solid #8fb4dc85;box-shadow:0 .4em 1.3em #0008}.slot:before{color:#10243d}.slot:hover{border-color:white}
+main h1{font-size:inherit;width:min(100%,104em);top:14%;background:none;letter-spacing:normal;pointer-events:none;-webkit-text-stroke:0}main h1 svg{display:block;width:100%;overflow:visible}@media(max-aspect-ratio:4/5){main h1{top:24%}}</style><link rel="stylesheet" href="nav.css?v=4"><header class="bar"><a class="brand" href="index.html">ZhuYujie <em>Design</em></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" aria-current="page">Work</a></nav></header>
+<main><h1><svg viewBox="0 0 1100 260" role="img" aria-label="welcome"><defs><linearGradient id="ice" x2="0" y2="1"><stop stop-color="#b8deff" stop-opacity=".46"/><stop offset="1" stop-color="#659edf" stop-opacity=".09"/></linearGradient></defs><text x="550" y="204" text-anchor="middle" textLength="945" lengthAdjust="spacingAndGlyphs" fill="url(#ice)" stroke="#b2dcff" stroke-opacity=".34" stroke-width="1" style="font:italic 240px Georgia,Times New Roman,serif;letter-spacing:6px;font-kerning:none">welcome</text></svg></h1><div class="folder"><div class="back"></div><button class="lid" aria-expanded="false"><span class="eyes"><i></i><i></i></span><b>Zhu Yujie</b><span class="sticker">Portfolio!</span></button></div><button class="hint">打开文件夹 ↓</button></main>
+<footer><a href="about.html">← 返回简历</a><span>2022 — 2026</span></footer>
+<dialog id="reader"><nav><b id="name"></b><div id="chap"></div><button id="close" aria-label="关闭" onclick="reader.close()">×</button></nav><div class="pages"></div><div class="tools"><button aria-label="上一页" onclick="go(idx-1)">←</button><span id="count"></span><button aria-label="下一页" onclick="go(idx+1)">→</button><button id="zoom" onclick="toggleZoom()">＋</button></div></dialog>
+<script>
+const dates=['2025.09 – 2026.03','2024.06 – 10','2023.12 – 2024.05','2023.08 – 11','多期作品']
+const books=[
+['星财富','FOSUN WEALTH',3,20,'#190d06','white','94% bottom / auto 95%',{'版本迭代':3,'投资答卷':5,'转仓流程':9}],
+['滴滴自动驾驶','VOYAGER',21,40,'#ffe1bf','#282221','98% bottom / auto 92%',{'司乘同显':22,'地接 APP':32,'后台设计':35}],
+['有巢公寓','YOUTHA',41,74,'#192432','white','58% 10% / auto 137%',{'App 改版':41,'积分商城':56,'我的小屋':63}],
+['唯品会 419','VIPSHOP',75,76,'#d6faf3','#202024','100% 72% / auto 118%',{}],
+['视觉探索','VISUAL STUDIES',77,79,'#c9ccff','#282052','49% bottom / auto 78%',{'情绪图鉴':77,'字体与图形':78,'周边设计':79}]]
+const $=s=>document.querySelector(s),pages=$('.pages'),src=n=>'p-'+String(n).padStart(2,'0')+'.jpg'
+
+const main=$('main'),folder=$('.folder'),lid=$('.lid'),hint=$('.hint')
+let pinned=false,active,idx=0,total
+function expand(on){if(!on)pinned=false;main.classList.toggle('open',on);lid.setAttribute('aria-expanded',on);hint.textContent=on?'收起文件夹 ↑':'打开文件夹 ↑'}
+expand(false)
+folder.onpointerenter=e=>{if(e.pointerType==='mouse')expand(true)}
+folder.onpointerleave=e=>{if(e.pointerType==='mouse'&&!pinned&&!active&&!e.relatedTarget?.closest?.(".hint"))expand(false)}
+lid.onclick=e=>expand(e.pointerType==='mouse'||!main.classList.contains('open'))
+hint.onclick=()=>{pinned=!main.classList.contains("open");expand(pinned)}
+main.onclick=e=>{if(e.target===main||e.target.tagName==='H1')expand(false)}
+document.onpointermove=e=>{let r=$('.eyes').getBoundingClientRect(),x=e.clientX-innerWidth/2,y=e.clientY-r.top-r.height/2,d=Math.max(80,Math.hypot(x,y));lid.style.setProperty('--x',x/d*.68+'em');lid.style.setProperty('--y',y/d*.8+'em')}
+books.forEach(([title,en,n],i)=>{
+let el=document.createElement('button'),j=[0,-1,1,-2,2][i]
+el.dataset.num='0'+(i+1);el.dataset.date=dates[i];el.className='slot';el.style.cssText='--i:'+j+';--d:'+j*j+';--mx:'+(i<3?j*15:(i-3.5)*16)+'em;--my:'+(i===0?-35:i<3?-32:-15.5)+'em'
+el.innerHTML='<span style="background-image:url('+src(n)+');background-position:'+ [100,100,57,100,50][i]+'% center"></span><b>'+title+'</b>'
+el.onfocus=()=>expand(true)
+el.onclick=()=>{if(active)return;active=el;el.classList.add('pull');setTimeout(()=>show(i),260)}
+folder.append(el)})
+function show(i,res){
+let [title,en,start,end,,,,sections]=books[i];if(res){start=end=2;title='个人简历';sections={}}
+$('#name').textContent=title+'　'+dates[i];chap.replaceChildren();pages.classList.remove('zoom');zoom.textContent='＋';total=end-start+1
+for(let [label,num] of Object.entries(sections)){let btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>go(num-start);chap.append(btn)}
+pages.innerHTML=Array.from({length:total},(_,j)=>'<img loading="lazy" alt="'+title+' 第 '+(j+1)+' 页" src="'+src(start+j)+'">').join('')
+reader.showModal();go(0)}
+function go(n){idx=Math.max(0,Math.min(total-1,n));pages.scrollTo(0,pages.children[idx].offsetTop-pages.firstChild.offsetTop);count.textContent=(idx+1)+' / '+total}
+pages.onscroll=()=>{if(!reader.open)return;idx=Math.min(total-1,Math.round(pages.scrollTop/(pages.firstChild.offsetHeight+10)));count.textContent=(idx+1)+' / '+total}
+function toggleZoom(){zoom.textContent=pages.classList.toggle('zoom')?'−':'＋';go(idx)}
+pages.onclick=e=>{if(e.target.tagName==='IMG'){idx=[...pages.children].indexOf(e.target);let x=e.offsetX/e.target.width;toggleZoom();pages.scrollLeft=x*pages.scrollWidth-pages.clientWidth/2}}
+reader.onkeydown=e=>{if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)}
+reader.onclose=()=>{active?.classList.remove('pull');active?.blur();active=null}
+</script></html>
