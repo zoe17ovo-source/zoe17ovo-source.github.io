@@ -101,7 +101,7 @@ const bounds=pages.getBoundingClientRect()
 let n=0
 while(n<total-1&&pages.children[n+1].getBoundingClientRect().top<=bounds.top+y+1)n++
 return n}
-pages.onscroll=()=>{if(reader.open)updateIndex(pageAt(pages.clientHeight*.32))}
+pages.onscroll=()=>{if(reader.open)updateIndex(pages.scrollTop+pages.clientHeight>=pages.scrollHeight-1?total-1:pageAt(1))}
 function toggleZoom(event){
 const r=pages.getBoundingClientRect(),x=event?event.clientX-r.left:r.width/2,y=event?event.clientY-r.top:r.height/2
 const img=event?event.target:pages.children[pageAt(y)],box=img.getBoundingClientRect()
